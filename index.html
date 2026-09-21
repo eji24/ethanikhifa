@@ -62,11 +62,14 @@ html, body { width: 100%; height: 100%; overflow: hidden; font-family: var(--sys
   font-weight: 900; font-size: 52px;
   color: #000; letter-spacing: -1px;
   display: inline;
+  /* subtle RGB fringe like misaligned CRT gun */
+  text-shadow: -1px 0 1px rgba(255,0,0,0.25), 1px 0 1px rgba(0,0,255,0.2);
 }
 #desk-logo-text .ver {
   font-family: 'Arial', sans-serif;
   font-weight: 400; font-size: 52px;
   color: #000; letter-spacing: -1px;
+  text-shadow: -1px 0 1px rgba(255,0,0,0.2), 1px 0 1px rgba(0,0,255,0.15);
 }
 #desk-logo-text .sub {
   display: block;
@@ -74,9 +77,44 @@ html, body { width: 100%; height: 100%; overflow: hidden; font-family: var(--sys
   font-weight: 900; font-size: 20px;
   color: #fff; letter-spacing: 4px;
   margin-top: 4px;
+  text-shadow: -1px 0 1px rgba(255,0,0,0.3), 1px 0 1px rgba(0,100,255,0.25);
 }
 
-/* ── ICONS — LEFT COLUMN ── */
+/* ── CRT EFFECTS OVERLAY ── */
+#crt-overlay {
+  position: fixed; inset: 0 0 28px 0;
+  pointer-events: none; z-index: 999;
+  /* scanlines */
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.08) 2px,
+    rgba(0,0,0,0.08) 4px
+  );
+}
+#crt-overlay::before {
+  content: '';
+  position: absolute; inset: 0;
+  /* screen vignette — dark edges, bright center */
+  background: radial-gradient(
+    ellipse 85% 85% at 50% 50%,
+    transparent 50%,
+    rgba(0,0,0,0.25) 80%,
+    rgba(0,0,0,0.55) 100%
+  );
+}
+#crt-overlay::after {
+  content: '';
+  position: absolute; inset: 0;
+  /* phosphor glow — very subtle green tint at center */
+  background: radial-gradient(
+    ellipse 60% 60% at 50% 50%,
+    rgba(0,255,180,0.03) 0%,
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+}
 #icons {
   position: absolute; top: 8px; left: 8px;
   display: flex; flex-direction: column;
@@ -86,7 +124,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; font-family: var(--sys
 .icon {
   display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
   padding: 6px 4px 4px;
-  width: 75px; cursor: pointer;
+  width: 82px; cursor: pointer;
   border: 1px solid transparent;
   border-radius: 0;
 }
@@ -110,8 +148,10 @@ html, body { width: 100%; height: 100%; overflow: hidden; font-family: var(--sys
   text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000,
                0 1px 0 #000, 0 -1px 0 #000, 1px 0 0 #000, -1px 0 0 #000;
   padding: 1px 3px;
-  word-break: break-word;
-  max-width: 70px;
+  word-break: keep-all;
+  white-space: nowrap;
+  max-width: 80px;
+  overflow: hidden;
 }
 .icon:hover { background: rgba(74,158,255,0.2); border-color: rgba(74,158,255,0.4); }
 .icon.selected .icon-label { background: #0a246a; text-shadow: none; }
@@ -513,6 +553,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; font-family: var(--sys
 
 <!-- DESKTOP -->
 <div id="desktop" oncontextmenu="showCtx(event)">
+  <div id="crt-overlay"></div>
   <!-- IKHIFA95 LOGO — center of desktop wallpaper -->
   <div id="desk-logo">
     <!-- Pixelated Windows-style flag in brand colors -->
