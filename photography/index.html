@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ethan Ikhifa — Photography</title>
+<meta name="description" content="Street, event, product and business photography by Ethan Ikhifa. Brooklyn, NY.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--wall:#0d0d0d;--ink:#f2f2f0;--mute:#7d7d7a;--line:#262625;--mat:#fff}
+  body.light{--wall:#ecebe8;--ink:#111;--mute:#8a8985;--line:#d6d5d1}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--wall);color:var(--ink);font:300 13px/1.5 Inter,Helvetica,Arial,sans-serif;letter-spacing:.02em;transition:background .3s,color .3s}
+  a{color:inherit;text-decoration:none}
+  header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 4vw;background:var(--wall);border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.24em;text-transform:uppercase}
+  header nav{display:flex;gap:28px;flex-wrap:wrap}
+  header a{color:var(--mute);transition:color .2s}
+  header a:hover,header a.on{color:var(--ink)}
+  .name{color:var(--ink)!important;font-weight:500}
+  .intro{padding:16vh 4vw 10vh;max-width:1400px}
+  .intro h1{font-weight:300;font-size:clamp(34px,6.4vw,92px);line-height:1;letter-spacing:-.02em}
+  .intro p{margin-top:28px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--mute)}
+  section{padding:9vh 4vw 4vh}
+  .head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:5vh;font-size:11px;letter-spacing:.24em;text-transform:uppercase}
+  .head span{color:var(--mute)}
+  .grid{columns:3 320px;column-gap:clamp(28px,4vw,64px)}
+  figure{break-inside:avoid;margin:0 0 clamp(28px,4vw,64px);cursor:zoom-in}
+  figure img{display:block;width:100%;height:auto;border:9px solid var(--mat);background:var(--mat);opacity:0;transition:opacity .6s}
+  figure img.in{opacity:1}
+  figcaption{margin-top:10px;font-size:10px;letter-spacing:.22em;color:var(--mute)}
+  footer{padding:14vh 4vw 8vh;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+  footer a:hover{color:var(--ink)}
+  #lb{position:fixed;inset:0;background:rgba(8,8,8,.97);display:none;align-items:center;justify-content:center;z-index:20;cursor:zoom-out}
+  #lb.open{display:flex}
+  #lb img{max-width:90vw;max-height:88vh;border:10px solid #fff}
+  #lb .cap{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:.26em;color:#888;text-transform:uppercase}
+  #lb button{position:absolute;top:50%;background:none;border:0;color:#aaa;font:300 34px Inter;padding:20px;cursor:pointer}
+  #lb .p{left:1vw}#lb .n{right:1vw}
+  @media(max-width:700px){header{flex-direction:column;align-items:flex-start;gap:12px}header nav{gap:16px}figure img{border-width:6px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="name" href="#top">Ethan Ikhifa</a>
+  <nav>
+    <a href="#street">Street</a><a href="#events">Events</a><a href="#product">Product</a><a href="#business">Business</a>
+    <a href="mailto:ethanikhifa@yahoo.com">Contact</a>
+    <a href="../">← Home</a>
+    <a href="#" id="theme">Light</a>
+  </nav>
+</header>
+
+<div class="intro" id="top">
+  <h1>Photography</h1>
+  <p>Street &nbsp;·&nbsp; Events &nbsp;·&nbsp; Product &nbsp;·&nbsp; Business &nbsp;·&nbsp; Brooklyn, NY</p>
+</div>
+
+<main id="main"></main>
+
+<footer>
+  <span>© Ethan Ikhifa</span>
+  <a href="mailto:ethanikhifa@yahoo.com">ethanikhifa@yahoo.com</a>
+  <a href="../">ethanikhifa.com</a>
+</footer>
+
+<div id="lb"><button class="p">‹</button><img alt=""><button class="n">›</button><div class="cap"></div></div>
+
+<script>
+const SETS=[
+  {id:'street',title:'Street',n:40},
+  {id:'events',title:'Events',n:12},
+  {id:'product',title:'Product',n:10},
+  {id:'business',title:'Business',n:11}
+];
+const main=document.getElementById('main'),all=[];
+SETS.forEach(s=>{
+  const sec=document.createElement('section');sec.id=s.id;
+  sec.innerHTML=`<div class="head"><b style="font-weight:500">${s.title}</b><span>${String(s.n).padStart(2,'0')} frames</span></div><div class="grid"></div>`;
+  const g=sec.querySelector('.grid');
+  for(let i=1;i<=s.n;i++){
+    const num=String(i).padStart(2,'0'),src=`img/${s.id}/${num}.jpg`;
+    const f=document.createElement('figure');
+    f.innerHTML=`<img src="${src}" loading="lazy" alt="${s.title} ${num}"><figcaption>${s.title.toUpperCase()} — ${num}</figcaption>`;
+    const im=f.querySelector('img');im.onload=()=>im.classList.add('in');if(im.complete)im.classList.add('in');
+    
+    all.push({src,cap:`${s.title} — ${num}`,el:f});
+    g.appendChild(f);
+  }
+  main.appendChild(sec);
+});
+const idx=f=>all.findIndex(a=>a.el===f);
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img'),cap=lb.querySelector('.cap');let cur=0;
+function open(i){cur=(i+all.length)%all.length;lbi.src=all[cur].src;cap.textContent=all[cur].cap+'  ·  '+(cur+1)+' / '+all.length;lb.classList.add('open')}
+all.forEach((a,i)=>a.el.onclick=()=>open(i));
+lb.onclick=e=>{if(e.target.classList.contains('p'))open(cur-1);else if(e.target.classList.contains('n'))open(cur+1);else lb.classList.remove('open')};
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowRight')open(cur+1);if(e.key==='ArrowLeft')open(cur-1)});
+const t=document.getElementById('theme');
+t.onclick=e=>{e.preventDefault();document.body.classList.toggle('light');t.textContent=document.body.classList.contains('light')?'Dark':'Light'};
+</script>
+</body>
+</html>
