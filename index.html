@@ -702,6 +702,10 @@ html, body { width: 100%; height: 100%; overflow: hidden; font-family: var(--sys
       <div class="icon-img">💻</div>
       <div class="icon-label">IKHIFA WORKS</div>
     </div>
+    <div class="icon" ondblclick="location='/web/'" onclick="selectIcon(this);if(matchMedia('(pointer:coarse)').matches)location='/web/'">
+      <div class="icon-img">🌐</div>
+      <div class="icon-label">Websites</div>
+    </div>
     <div class="icon" ondblclick="openWin('moon')" onclick="selectIcon(this)">
       <div class="icon-img">🌙</div>
       <div class="icon-label">Moon & Cross</div>
@@ -766,6 +770,10 @@ html, body { width: 100%; height: 100%; overflow: hidden; font-family: var(--sys
     <div class="sm-item" onclick="openWin('works');closeStart()">
       <span class="sm-icon">💻</span>
       <div class="sm-text">IKHIFA WORKS<span class="sm-sub">Web Design · CRM</span></div>
+    </div>
+    <div class="sm-item" onclick="location='/web/'">
+      <span class="sm-icon">🌐</span>
+      <div class="sm-text">Websites<span class="sm-sub">Sites I've built</span></div>
     </div>
     <div class="sm-item" onclick="openWin('moon');closeStart()">
       <span class="sm-icon">🌙</span>
@@ -952,7 +960,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; font-family: var(--sys
     </tr>
   </table>
   <div class="wc-section" style="background:#f8fff8">
-    <p style="margin:0;font-size:10px;color:#555">Portfolio: <a href="https://giftdworldwide.com" target="_blank">giftdworldwide.com</a> · Start a project → <a href="mailto:ethanikhifa@yahoo.com">ethanikhifa@yahoo.com</a></p>
+    <p style="margin:0;font-size:10px;color:#555">Portfolio: <a href="/web/"><b>See the sites I've built</b></a> · Start a project → <a href="mailto:ethanikhifa@yahoo.com">ethanikhifa@yahoo.com</a></p>
   </div>
 </div>
 
